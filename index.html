@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<body>
+<body>
+<div class="app">
+  <div class="calc">
+    <div class="disp">
+      <div class="disp-meta"><span class="mem-b" id="mb">M</span><span class="disp-lbl">CALC</span></div>
+      <div class="expr" id="expr">&nbsp;</div>
+      <div class="result" id="result">0</div>
+    </div>
+    <div class="keypad">
+      <button class="key ku" id="btn-ac">AC</button>
+      <button class="key ku" data-fn="sign">+/−</button>
+      <button class="key ku" data-fn="pct">%</button>
+      <button class="key ko" data-op="/">÷</button>
+      <button class="key kn" data-num="7">7</button>
+      <button class="key kn" data-num="8">8</button>
+      <button class="key kn" data-num="9">9</button>
+      <button class="key ko" data-op="*">×</button>
+      <button class="key kn" data-num="4">4</button>
+      <button class="key kn" data-num="5">5</button>
+      <button class="key kn" data-num="6">6</button>
+      <button class="key ko" data-op="-">−</button>
+      <button class="key kn" data-num="1">1</button>
+      <button class="key kn" data-num="2">2</button>
+      <button class="key kn" data-num="3">3</button>
+      <button class="key ko" data-op="+">+</button>
+      <button class="key kn k0" data-num="0">0</button>
+      <button class="key kn" data-fn="dot">.</button>
+      <button class="key ke" id="btn-eq">=</button>
+    </div>
+    <div class="mem-row">
+      <button class="mk" data-mem="mc">MC</button>
+      <button class="mk" data-mem="mr">MR</button>
+      <button class="mk" data-mem="ms">MS</button>
+      <button class="mk" data-mem="m+">M+</button>
+      <button class="mk" data-mem="m-">M−</button>
+    </div>
+  </div>
+  <div class="hp">
+    <div class="hh"><span class="ht">History</span><button class="hc" id="hclr">Clear</button></div>
+    <div class="hl" id="hl"><div class="he" id="he"><span class="he-i">◎</span><span>No calculations yet</span></div></div>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

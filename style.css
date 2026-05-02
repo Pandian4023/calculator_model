@@ -1,0 +1,340 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --bg: #f7f7f5;
+  --surface: #fff;
+  --sur2: #f2f2f0;
+  --sur3: #e8e8e5;
+  --ink: #111110;
+  --ink3: #999994;
+  --op-bg: #ececea;
+  --border: #e2e2df;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --r: 20px;
+  --rk: 12px;
+  --kh: 60px;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  background: var(--bg);
+  font-family: "DM Sans", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+.app {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 680px;
+  animation: up 0.35s ease both;
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.calc {
+  background: var(--surface);
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  width: 300px;
+  flex-shrink: 0;
+}
+.disp {
+  background: var(--sur2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px 12px;
+  margin-bottom: 16px;
+  min-height: 106px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+.disp-meta {
+  position: absolute;
+  top: 10px;
+  left: 13px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.mem-b {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 4px;
+  padding: 1px 5px;
+  display: none;
+}
+.mem-b.on {
+  display: inline;
+}
+.disp-lbl {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 1.5px;
+}
+.expr {
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--ink3);
+  text-align: right;
+  min-height: 18px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.result {
+  font-family: "DM Mono", monospace;
+  font-size: 42px;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: right;
+  line-height: 1;
+  letter-spacing: -1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: font-size 0.12s;
+}
+.result.md {
+  font-size: 28px;
+}
+.result.sm {
+  font-size: 20px;
+}
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.key {
+  height: var(--kh);
+  border: none;
+  border-radius: var(--rk);
+  font-family: "DM Mono", monospace;
+  font-size: 17px;
+  font-weight: 400;
+  cursor: pointer;
+  outline: none;
+  transition:
+    filter 0.1s,
+    transform 0.08s;
+}
+.key:hover {
+  filter: brightness(0.94);
+}
+.key:active {
+  transform: scale(0.93);
+  filter: brightness(0.88);
+}
+.kn {
+  background: var(--sur2);
+  color: var(--ink);
+}
+.ku {
+  background: var(--op-bg);
+  color: var(--ink);
+  font-size: 15px;
+}
+.ko {
+  background: var(--op-bg);
+  color: var(--ink);
+  font-size: 20px;
+}
+.ko.lit {
+  background: var(--ink);
+  color: #fff;
+}
+.ke {
+  background: var(--ink);
+  color: #fff;
+  font-size: 20px;
+}
+.k0 {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 22px;
+}
+.mem-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.mk {
+  flex: 1;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink3);
+  cursor: pointer;
+  transition:
+    background 0.1s,
+    color 0.1s;
+}
+.mk:hover {
+  background: var(--sur2);
+  color: var(--ink);
+}
+.hp {
+  background: var(--surface);
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  flex: 1;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.hh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px 13px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.ht {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.hc {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink3);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 6px;
+  transition:
+    background 0.1s,
+    color 0.1s;
+}
+.hc:hover {
+  background: var(--sur2);
+  color: var(--ink);
+}
+.hl {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 10px 14px;
+}
+.hl::-webkit-scrollbar {
+  width: 3px;
+}
+.hl::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+.he {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 200px;
+  color: var(--ink3);
+  font-size: 12px;
+}
+.he-i {
+  font-size: 22px;
+  opacity: 0.3;
+}
+.hi {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.1s;
+  animation: si 0.2s ease both;
+}
+.hi:last-child {
+  border-bottom: none;
+}
+.hi:hover {
+  background: var(--sur2);
+  border-radius: 8px;
+}
+@keyframes si {
+  from {
+    opacity: 0;
+    transform: translateX(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.hie {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--ink3);
+  margin-bottom: 2px;
+}
+.hir {
+  font-family: "DM Mono", monospace;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+}
+.hit {
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  color: var(--ink3);
+  margin-top: 2px;
+  opacity: 0.7;
+}
+@media (max-width: 600px) {
+  .app {
+    flex-direction: column;
+  }
+  .calc {
+    width: 100%;
+  }
+  .hp {
+    min-height: 200px;
+  }
+  :root {
+    --kh: 54px;
+  }
+}
